@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Overlay</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    body { background:transparent; color:white; font-family:Arial }
+  </style>
+</head>
+<body>
+<div id="overlay"></div>
+<script>
+const gameId = location.pathname.split("/").pop();
+const socket = io();
+socket.emit("join", gameId);
+socket.on("update", d => {
+  document.getElementById("overlay").innerText =
+    `${d.home} ${d.homeScore} | ${d.awayScore} ${d.away} — Q${d.quarter} ${d.clock}`;
+});
+</script>
+</body>
+</html>

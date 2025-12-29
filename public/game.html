@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scoreboard</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    body { margin:0; background:black; color:white; font-family:Arial; text-align:center }
+    .score { font-size:64px }
+    .teams { font-size:36px }
+  </style>
+</head>
+<body>
+<div class="teams" id="teams"></div>
+<div class="score" id="score"></div>
+<div id="info"></div>
+<script>
+const gameId = location.pathname.split("/").pop();
+const socket = io();
+socket.emit("join", gameId);
+socket.on("update", data => {
+  document.getElementById("teams").innerText = `${data.home} vs ${data.away}`;
+  document.getElementById("score").innerText = `${data.homeScore} - ${data.awayScore}`;
+  document.getElementById("info").innerText = `Q${data.quarter} ${data.clock} | ${data.down} & ${data.distance}`;
+});
+</script>
+</body>
+</html>
